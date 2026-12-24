@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>领域知识个性化生成 · 多智能体协同决策</title>
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>领域知识个性化生成 · 多智能体协同决策</h1>
+    <span id="modelBadge" class="badge">检测模型中…</span>
+  </div>
+  <div class="hint">学情诊断 → 知识检索 → 内容生成 → 交叉审核 → 协同定稿</div>
+</header>
+
+<main class="layout">
+  <section class="col">
+    <div class="card">
+      <h2>1 · 学习者输入</h2>
+      <textarea id="learnerInput" rows="4"
+        placeholder="例：我懂一点Python语法，想做数据分析师，每周4小时，Pandas分组和可视化不熟"></textarea>
+      <div id="examples" class="chips"></div>
+      <div class="row">
+        <label class="opt"><input type="checkbox" id="simulateReject"> 首轮审核不通过（演示回流）</label>
+        <button id="generateBtn" class="primary">生成个性化内容</button>
+      </div>
+    </div>
+
+    <div class="card" id="profileCard" hidden>
+      <h2>2 · 学情画像</h2>
+      <div id="profileMeta" class="meta"></div>
+      <div id="profileChips" class="chips"></div>
+    </div>
+
+    <div class="card" id="reportCard" hidden>
+      <h2>4 · 学情报告</h2>
+      <div class="progress"><div class="bar" id="progressBar"></div></div>
+      <div id="progressText" class="meta"></div>
+      <div id="radar" class="radarBox"></div>
+      <div id="logTimeline" class="timeline"></div>
+    </div>
+  </section>
+
+  <section class="col">
+    <div class="card" id="resourceCard" hidden>
+      <div class="cardHead">
+        <h2>3 · 个性化学习资源</h2>
+        <button id="regenBtn" class="ghost">再生成（动态迭代）</button>
+      </div>
+      <div id="runMeta" class="meta"></div>
+      <nav class="tabs">
+        <button class="tab active" data-tab="tutorial">文本教程</button>
+        <button class="tab" data-tab="quiz">交互式练习</button>
+      </nav>
+      <div id="tab-tutorial" class="tabPane"></div>
+      <div id="tab-quiz" class="tabPane" hidden></div>
+    </div>
+
+    <div class="card" id="sourcesCard" hidden>
+      <h2>引用来源（防幻觉溯源）</h2>
+      <div id="sourceChips" class="chips"></div>
+    </div>
+  </section>
+</main>
+
+<footer>赛题B XH-202630 · 领域知识个性化生成与多智能体协同决策系统研究 · 演示版</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js" onerror="this.remove()"></script>
+<script src="app.js?v=2" defer></script>
+</body>
+</html>

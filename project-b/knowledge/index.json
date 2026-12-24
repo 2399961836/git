@@ -1,0 +1,455 @@
+{
+  "version": 1,
+  "doc_count": 14,
+  "chunk_count": 56,
+  "chunks": [
+    {
+      "id": "chunk-01",
+      "doc": "01-python-语法与变量.md",
+      "doc_title": "Python 语法与变量",
+      "section": "概念",
+      "title": "Python 语法与变量 · 概念",
+      "text": "- Python 用**缩进**（推荐 4 个空格）划分代码块，不用花括号 `{}`。\n- 变量是对象的引用，无需声明类型，属于动态类型语言。\n- 命名规则：由字母、数字、下划线组成，不能以数字开头，区分大小写；推荐小写下划线命名法 `snake_case`。\n- 注释：`#` 表示单行注释，三引号可写多行字符串/文档字符串。\n- 常用赋值语法：`=`、多重赋值 `a, b = 1, 2`、交换 `a, b = b, a`。"
+    },
+    {
+      "id": "chunk-02",
+      "doc": "01-python-语法与变量.md",
+      "doc_title": "Python 语法与变量",
+      "section": "代码示例",
+      "title": "Python 语法与变量 · 代码示例",
+      "text": "```python\n# 变量与赋值\nname = \"小明\"\nage = 20\nscore = 95.5\nis_pass = True\n\n# 多重赋值与交换\na, b = 1, 2\na, b = b, a          # 交换后 a=2, b=1\n\n# 缩进决定代码块\nif age >= 18:\n    print(name, \"已成年\")\n\n# 查看类型与对象\nprint(type(score))   # <class 'float'>\n```"
+    },
+    {
+      "id": "chunk-03",
+      "doc": "01-python-语法与变量.md",
+      "doc_title": "Python 语法与变量",
+      "section": "易错点",
+      "title": "Python 语法与变量 · 易错点",
+      "text": "- 同一代码块混用 Tab 和空格，容易触发 `IndentationError`。\n- 变量名以数字开头（如 `2name`）、使用保留字（如 `if`、`class`）或包含连字符会导致语法错误。\n- 大小写敏感：`Score` 与 `score` 是两个不同变量，拼写不一致会触发 `NameError`。\n- 忘记冒号：`if`、`for`、`def` 等语句末尾必须加 `:`。"
+    },
+    {
+      "id": "chunk-04",
+      "doc": "01-python-语法与变量.md",
+      "doc_title": "Python 语法与变量",
+      "section": "自测题",
+      "title": "Python 语法与变量 · 自测题",
+      "text": "1. 判断：Python 使用花括号 `{}` 来划分代码块。\n2. 下列哪个是合法变量名？A. `2name` B. `_total` C. `if` D. `my-name`\n3. 执行 `a, b = 3, 4` 后再执行 `a, b = b, a`，此时 `a` 的值是多少？\n\n> 答案：1 错（用缩进）；2 B；3 `4`。"
+    },
+    {
+      "id": "chunk-05",
+      "doc": "02-python-数据类型与转换.md",
+      "doc_title": "Python 数据类型与转换",
+      "section": "概念",
+      "title": "Python 数据类型与转换 · 概念",
+      "text": "- 基本数据类型：`int`（整数）、`float`（浮点数）、`str`（字符串）、`bool`（布尔值）、`NoneType`（空值）。\n- `type(x)` 查看类型，`isinstance(x, int)` 判断类型。\n- 类型转换函数：`int()`、`float()`、`str()`、`bool()`。\n- 字符串格式化推荐 f-string：`f\"得分 {score:.1f}\"`。\n- 浮点数存在二进制精度误差，比较时常用 `round()` 或 `math.isclose()`。"
+    },
+    {
+      "id": "chunk-06",
+      "doc": "02-python-数据类型与转换.md",
+      "doc_title": "Python 数据类型与转换",
+      "section": "代码示例",
+      "title": "Python 数据类型与转换 · 代码示例",
+      "text": "```python\nnum_str = \"123\"\nnum = int(num_str)        # 字符串转整数\nprice = float(\"19.9\")     # 转浮点数\ntext = str(100)           # 转字符串\n\nprint(type(num), num + 1)          # <class 'int'> 124\nprint(f\"价格：{price:.2f}\")         # 价格：19.90\nprint(0.1 + 0.2)                   # 0.30000000000000004\nprint(round(0.1 + 0.2, 2))         # 0.3\nprint(bool(\"\"))                    # False\n```"
+    },
+    {
+      "id": "chunk-07",
+      "doc": "02-python-数据类型与转换.md",
+      "doc_title": "Python 数据类型与转换",
+      "section": "易错点",
+      "title": "Python 数据类型与转换 · 易错点",
+      "text": "- 字符串与数字直接相加会报 `TypeError`，如 `\"1\" + 1`，需先转换类型。\n- `int(\"3.14\")` 会报 `ValueError`，应先 `float(\"3.14\")` 再取整。\n- `bool(\"False\")` 结果为 `True`，因为非空字符串都为真。\n- `0.1 + 0.2 == 0.3` 为 `False`，浮点数不宜直接用 `==` 比较。\n- 用 `None` 表示缺失，不要与 `0`、空字符串混用。"
+    },
+    {
+      "id": "chunk-08",
+      "doc": "02-python-数据类型与转换.md",
+      "doc_title": "Python 数据类型与转换",
+      "section": "自测题",
+      "title": "Python 数据类型与转换 · 自测题",
+      "text": "1. `int(\"3.14\")` 的执行结果是什么？\n2. 表达式 `bool(\"False\")` 的值是？A. `False` B. `True`\n3. 如何把字符串 `\"12.5\"` 转成数值并保留一位小数输出？\n\n> 答案：1 报错 `ValueError`；2 B（非空字符串为 True）；3 先 `float(\"12.5\")`，再用 `f\"{x:.1f}\"` 输出。"
+    },
+    {
+      "id": "chunk-09",
+      "doc": "03-python-条件与循环.md",
+      "doc_title": "Python 条件与循环",
+      "section": "概念",
+      "title": "Python 条件与循环 · 概念",
+      "text": "- 条件语句：`if / elif / else`，条件为真才执行对应分支。\n- `for` 循环用于遍历序列，常配合 `range(start, stop, step)` 与 `enumerate()`。\n- `while` 循环在条件为真时重复执行。\n- 循环控制：`break` 跳出整个循环，`continue` 跳过本次进入下一次，`pass` 占位。\n- 列表推导式可简洁生成列表：`[x * 2 for x in nums]`。"
+    },
+    {
+      "id": "chunk-10",
+      "doc": "03-python-条件与循环.md",
+      "doc_title": "Python 条件与循环",
+      "section": "代码示例",
+      "title": "Python 条件与循环 · 代码示例",
+      "text": "```python\nscore = 85\nif score >= 90:\n    level = \"优秀\"\nelif score >= 60:\n    level = \"及格\"\nelse:\n    level = \"不及格\"\nprint(level)                     # 及格\n\ntotal = 0\nfor i in range(1, 6):            # 1 到 5\n    if i == 4:\n        continue                 # 跳过 4\n    total += i\nprint(total)                     # 11\n\nn = 0\nwhile n < 3:\n    n += 1                       # 更新循环变量\nprint(n)                         # 3\n\nsquares = [x * x for x in range(5)]\nprint(squares)                   # [0, 1, 4, 9, 16]\n```"
+    },
+    {
+      "id": "chunk-11",
+      "doc": "03-python-条件与循环.md",
+      "doc_title": "Python 条件与循环",
+      "section": "易错点",
+      "title": "Python 条件与循环 · 易错点",
+      "text": "- 混淆 `=`（赋值）与 `==`（比较）。\n- `while` 循环忘记更新循环变量，导致死循环。\n- 在 `for` 循环中遍历列表的同时删除元素，会造成漏元素，应遍历副本。\n- `for i in range(n)` 的范围是 `0` 到 `n-1`，不包含 `n`。\n- 条件语句块缩进不一致导致逻辑错误或 `IndentationError`。"
+    },
+    {
+      "id": "chunk-12",
+      "doc": "03-python-条件与循环.md",
+      "doc_title": "Python 条件与循环",
+      "section": "自测题",
+      "title": "Python 条件与循环 · 自测题",
+      "text": "1. 判断：`break` 和 `continue` 作用相同。\n2. `for i in range(1, 5)` 会依次得到哪些数字？\n3. 写出计算 1 到 100 累加的 `for` 循环代码。\n\n> 答案：1 错（`break` 结束循环，`continue` 跳过本次）；2 `1, 2, 3, 4`；3 `s = 0; for i in range(1, 101): s += i`。"
+    },
+    {
+      "id": "chunk-13",
+      "doc": "04-python-函数与模块.md",
+      "doc_title": "Python 函数与模块",
+      "section": "概念",
+      "title": "Python 函数与模块 · 概念",
+      "text": "- 函数用 `def` 定义，把一段可复用逻辑封装起来；可接收参数并返回结果。\n- 参数类型：位置参数、默认参数、关键字参数、可变参数 `*args` / `**kwargs`。\n- 没有 `return` 语句时函数默认返回 `None`。\n- 模块是 `.py` 文件，通过 `import 模块名` 或 `from 模块名 import 函数名` 导入。\n- `if __name__ == \"__main__\":` 用于区分\"直接运行\"与\"被导入\"。"
+    },
+    {
+      "id": "chunk-14",
+      "doc": "04-python-函数与模块.md",
+      "doc_title": "Python 函数与模块",
+      "section": "代码示例",
+      "title": "Python 函数与模块 · 代码示例",
+      "text": "```python\ndef clean_score(score, bonus=0):\n    \"\"\"清洗分数并加上加分项\"\"\"\n    if score < 0:\n        return 0\n    return score + bonus\n\nprint(clean_score(80))            # 80\nprint(clean_score(80, bonus=5))   # 85\n\n# 多返回值（元组解包）\ndef stats(nums):\n    return min(nums), max(nums)\n\nlow, high = stats([3, 7, 2])\nprint(low, high)                  # 2 7\n\n# 模块导入\nimport math\nfrom math import sqrt\nprint(math.pi, sqrt(16))          # 3.141592653589793 4.0\n```"
+    },
+    {
+      "id": "chunk-15",
+      "doc": "04-python-函数与模块.md",
+      "doc_title": "Python 函数与模块",
+      "section": "易错点",
+      "title": "Python 函数与模块 · 易错点",
+      "text": "- 忘记 `return`，结果得到 `None` 却以为返回了值。\n- 默认参数不要使用可变对象（如 `=[]`），容易被多次调用共享修改。\n- 关键字参数必须写在位置参数后面。\n- 函数内修改全局变量需先声明 `global`，否则会创建局部变量。\n- 导入模块时执行了模块顶层代码，可用 `if __name__ == \"__main__\":` 隔离。"
+    },
+    {
+      "id": "chunk-16",
+      "doc": "04-python-函数与模块.md",
+      "doc_title": "Python 函数与模块",
+      "section": "自测题",
+      "title": "Python 函数与模块 · 自测题",
+      "text": "1. 没有写 `return` 的函数默认返回什么？\n2. 判断：`def f(a=1, b):` 这个函数定义是合法的。\n3. 写出把列表中的负数替换为 0 的函数 `clamp(nums)`。\n\n> 答案：1 `None`；2 错（默认参数不能在前）；3 可用 `[x if x >= 0 else 0 for x in nums]` 返回。"
+    },
+    {
+      "id": "chunk-17",
+      "doc": "05-python-数据结构.md",
+      "doc_title": "Python 数据结构",
+      "section": "概念",
+      "title": "Python 数据结构 · 概念",
+      "text": "- **列表 list**：有序、可变，支持索引与切片；常用 `append`、`extend`、`insert`、`remove`、`pop`、`sort`。\n- **字典 dict**：键值对集合，按键访问；常用 `get`、`keys`、`values`、`items`、`update`。\n- **元组 tuple**：有序、不可变，常用于固定结构的数据。\n- **集合 set**：无序、元素不重复，支持并集 `|`、交集 `&`、差集 `-`。\n- 索引从 0 开始，负数表示倒数位置；切片 `lst[start:stop:step]` 不包含 `stop`。"
+    },
+    {
+      "id": "chunk-18",
+      "doc": "05-python-数据结构.md",
+      "doc_title": "Python 数据结构",
+      "section": "代码示例",
+      "title": "Python 数据结构 · 代码示例",
+      "text": "```python\nscores = [88, 72, 95]\nscores.append(60)            # [88, 72, 95, 60]\nscores.sort(reverse=True)    # [95, 88, 72, 60]\nprint(scores[0], scores[-1]) # 95 60\n\nstudent = {\"name\": \"小明\", \"score\": 88}\nprint(student.get(\"name\"))          # 小明\nprint(student.get(\"age\", \"未知\"))    # 未知，避免 KeyError\nstudent[\"age\"] = 20\nfor k, v in student.items():\n    print(k, v)\n\npoint = (3, 4)               # 元组不可修改\ntags = set([\"python\", \"数据\", \"python\"])\nprint(tags)                  # {'python', '数据'}，自动去重\n```"
+    },
+    {
+      "id": "chunk-19",
+      "doc": "05-python-数据结构.md",
+      "doc_title": "Python 数据结构",
+      "section": "易错点",
+      "title": "Python 数据结构 · 易错点",
+      "text": "- 索引越界触发 `IndexError`，取元素前先判断长度。\n- 字典键不存在直接 `d[key]` 会触发 `KeyError`，优先用 `get()`。\n- 元组不可修改，执行 `point[0] = 5` 会触发 `TypeError`。\n- 列表切片返回新列表，而某些操作（如 `sort()`）是原地修改并返回 `None`。\n- `a = b` 是引用赋值，修改 `b` 会影响 `a`，需要副本时用 `b.copy()`。"
+    },
+    {
+      "id": "chunk-20",
+      "doc": "05-python-数据结构.md",
+      "doc_title": "Python 数据结构",
+      "section": "自测题",
+      "title": "Python 数据结构 · 自测题",
+      "text": "1. 列表 `[10, 20, 30, 40][1:3]` 的结果是？\n2. 判断：元组定义后可以修改其中的元素。\n3. 如何统计字符串列表中有多少个不重复元素？\n\n> 答案：1 `[20, 30]`；2 错；3 转成 `set` 后取 `len()`。"
+    },
+    {
+      "id": "chunk-21",
+      "doc": "06-numpy-数组基础.md",
+      "doc_title": "NumPy 数组基础",
+      "section": "概念",
+      "title": "NumPy 数组基础 · 概念",
+      "text": "- NumPy 的核心是 `ndarray`（多维数组），提供高效向量化计算。\n- 常用创建方式：`np.array()`、`np.zeros()`、`np.ones()`、`np.arange()`、`np.linspace()`。\n- 基本属性：`shape`（形状）、`ndim`（维度）、`dtype`（元素类型）、`size`（元素总数）。\n- `reshape()` 改变形状但不改变元素总数；`astype()` 转换元素类型。\n- 与列表不同，数组支持逐元素运算，如 `arr * 2`。"
+    },
+    {
+      "id": "chunk-22",
+      "doc": "06-numpy-数组基础.md",
+      "doc_title": "NumPy 数组基础",
+      "section": "代码示例",
+      "title": "NumPy 数组基础 · 代码示例",
+      "text": "```python\nimport numpy as np\n\narr = np.array([1, 2, 3, 4])\nprint(arr.shape, arr.dtype)      # (4,) int64\n\nzero = np.zeros((2, 3))          # 2 行 3 列全 0\nones = np.ones((2, 3))           # 全 1\nseq = np.arange(0, 10, 2)        # [0 2 4 6 8]\n\nmat = np.array([[1, 2], [3, 4]])\nprint(mat.ndim, mat.size)        # 2 4\nprint(mat.reshape(4))            # 拉平为 [1 2 3 4]\n\nprices = arr.astype(float)\nprint(prices * 2)                # [2. 4. 6. 8.]\n```"
+    },
+    {
+      "id": "chunk-23",
+      "doc": "06-numpy-数组基础.md",
+      "doc_title": "NumPy 数组基础",
+      "section": "易错点",
+      "title": "NumPy 数组基础 · 易错点",
+      "text": "- Python 列表 `[1, 2] * 2` 是重复元素，而 `np.array([1, 2]) * 2` 是逐元素乘 2。\n- `reshape` 前后元素总数必须一致，否则报 `ValueError`。\n- 数组里混入字符串，`dtype` 会变成字符串类型，导致无法做数值计算。\n- 需要浮点结果时提前用 `astype(float)`，否则整数除法可能不符合预期。\n- 创建数组时传入列表长度不一致会报错，二维数组需保证每行等长。"
+    },
+    {
+      "id": "chunk-24",
+      "doc": "06-numpy-数组基础.md",
+      "doc_title": "NumPy 数组基础",
+      "section": "自测题",
+      "title": "NumPy 数组基础 · 自测题",
+      "text": "1. `np.array([1, 2, 3, 4]).reshape(2, 2)` 的 `shape` 是什么？\n2. 判断：`np.arange(0, 5)` 生成的数组包含 5。\n3. 数组 `arr = np.array([1, 2, 3])`，`arr * 3` 的结果是什么？\n\n> 答案：1 `(2, 2)`；2 错（不包含 5）；3 `[3 6 9]`（逐元素相乘）。"
+    },
+    {
+      "id": "chunk-25",
+      "doc": "07-numpy-向量化运算.md",
+      "doc_title": "NumPy 向量化运算与索引",
+      "section": "概念",
+      "title": "NumPy 向量化运算与索引 · 概念",
+      "text": "- **向量化**：用数组整体运算代替 Python 循环，代码更短、速度更快。\n- **广播**：不同形状数组运算时按规则自动对齐扩展。\n- **索引与切片**：支持位置索引、切片、二维 `arr[行, 列]`。\n- **布尔索引**：用条件表达式生成掩码筛选元素，如 `arr[arr > 3]`。\n- 常用聚合函数：`sum`、`mean`、`std`、`min`、`max`、`np.where`。"
+    },
+    {
+      "id": "chunk-26",
+      "doc": "07-numpy-向量化运算.md",
+      "doc_title": "NumPy 向量化运算与索引",
+      "section": "代码示例",
+      "title": "NumPy 向量化运算与索引 · 代码示例",
+      "text": "```python\nimport numpy as np\n\nscores = np.array([88, 72, 95, 60])\nprint(scores[scores >= 80])          # [88 95] 布尔索引\nprint(scores.mean(), scores.std())   # 78.75 13.74...\n\n# 向量化运算\npenalty = np.array([2, 2, 2, 2])\nprint(scores - penalty)              # [86 70 93 58]\n\n# 广播：每个元素加 5\nprint(scores + 5)                    # [93 77 100 65]\n\n# 二维索引与切片\nmat = np.array([[1, 2, 3], [4, 5, 6]])\nprint(mat[0, 1])                     # 2\nprint(mat[:, 1])                     # [2 5]\nprint(mat[mat > 3])                  # [4 5 6]\n\n# 条件替换\nprint(np.where(scores < 80, 0, scores))  # [88 0 95 0]\n```"
+    },
+    {
+      "id": "chunk-27",
+      "doc": "07-numpy-向量化运算.md",
+      "doc_title": "NumPy 向量化运算与索引",
+      "section": "易错点",
+      "title": "NumPy 向量化运算与索引 · 易错点",
+      "text": "- 数组切片得到的是**视图**，修改切片会影响原数组；需要独立副本用 `.copy()`。\n- 布尔索引数组长度必须与原数组一致，否则报 `IndexError`。\n- 广播不是任意形状都能对齐：从后往前逐维比较，需相等或其中一个为 1。\n- 在 Python 循环里对数组逐个元素赋值很慢，优先用向量化写法。\n- `np.where(条件, x, y)` 返回新数组，不会原地修改原数组。"
+    },
+    {
+      "id": "chunk-28",
+      "doc": "07-numpy-向量化运算.md",
+      "doc_title": "NumPy 向量化运算与索引",
+      "section": "自测题",
+      "title": "NumPy 向量化运算与索引 · 自测题",
+      "text": "1. `arr = np.array([1, 2, 3, 4])`，`arr[arr % 2 == 0]` 的结果是？\n2. 判断：对 NumPy 数组切片后修改，原数组不受影响。\n3. 用向量化方式把数组中小于 0 的数替换为 0。\n\n> 答案：1 `[2 4]`；2 错（切片是视图，会影响原数组）；3 `np.where(arr < 0, 0, arr)`。"
+    },
+    {
+      "id": "chunk-29",
+      "doc": "08-pandas-数据结构与读取.md",
+      "doc_title": "Pandas 数据结构与数据读取",
+      "section": "概念",
+      "title": "Pandas 数据结构与数据读取 · 概念",
+      "text": "- Pandas 核心结构：`Series`（一维带索引）与 `DataFrame`（二维表格，有行索引和列名）。\n- 常用读取：`pd.read_csv()`、`pd.read_excel()`；`encoding` 处理中文编码，`index_col` 指定索引列。\n- 查看数据：`head()`、`tail()`、`shape`、`columns`、`dtypes`、`info()`、`describe()`。\n- 选择数据：`df[\"列名\"]` 取列，`df.loc[行, 列]` 按标签，`df.iloc[行, 列]` 按位置。\n- 缺失概览：`df.isnull().sum()` 统计每列缺失数。"
+    },
+    {
+      "id": "chunk-30",
+      "doc": "08-pandas-数据结构与读取.md",
+      "doc_title": "Pandas 数据结构与数据读取",
+      "section": "代码示例",
+      "title": "Pandas 数据结构与数据读取 · 代码示例",
+      "text": "```python\nimport pandas as pd\n\ndf = pd.read_csv(\"sales.csv\", encoding=\"utf-8\")\nprint(df.shape)              # (行数, 列数)\nprint(df.head(3))\nprint(df.info())             # 列名、非空数量、类型\nprint(df.describe())         # 数值列统计摘要\n\n# 选取数据\nprint(df[\"amount\"].head())           # 取一列\nprint(df.loc[0, \"amount\"])           # 标签索引\nprint(df.iloc[0, 1])                 # 位置索引\n\n# 缺失值统计\nprint(df.isnull().sum())\n\n# 新增列\ndf[\"total\"] = df[\"price\"] * df[\"qty\"]\n```"
+    },
+    {
+      "id": "chunk-31",
+      "doc": "08-pandas-数据结构与读取.md",
+      "doc_title": "Pandas 数据结构与数据读取",
+      "section": "易错点",
+      "title": "Pandas 数据结构与数据读取 · 易错点",
+      "text": "- 混淆 `loc`（按标签）与 `iloc`（按位置），索引类型错误会报 `KeyError`。\n- 读取含中文的 CSV 未指定 `encoding`（如 `utf-8` 或 `gbk`）导致乱码。\n- 对筛选后的子集直接赋值可能触发 `SettingWithCopyWarning`，应使用 `.copy()`。\n- `df.列名` 与 `df[\"列名\"]` 在列名含空格或与属性同名时行为不同，优先用方括号。\n- 忘记 `head()` 查看大表导致打印过量；描述统计前先确认列的类型。"
+    },
+    {
+      "id": "chunk-32",
+      "doc": "08-pandas-数据结构与读取.md",
+      "doc_title": "Pandas 数据结构与数据读取",
+      "section": "自测题",
+      "title": "Pandas 数据结构与数据读取 · 自测题",
+      "text": "1. `df.shape` 返回的 `(100, 5)` 表示什么？\n2. 判断：`df.iloc[0, 1]` 是按列名和索引标签取数。\n3. 如何快速查看每列有多少个缺失值？\n\n> 答案：1 100 行 5 列；2 错（`iloc` 按位置）；3 `df.isnull().sum()`。"
+    },
+    {
+      "id": "chunk-33",
+      "doc": "09-pandas-数据清洗.md",
+      "doc_title": "Pandas 数据清洗",
+      "section": "概念",
+      "title": "Pandas 数据清洗 · 概念",
+      "text": "- **缺失值处理**：`isnull()` 判断，`dropna()` 删除，`fillna()` 填充（均值/中位数/众数/前向填充）。\n- **重复值处理**：`duplicated()` 判断重复，`drop_duplicates()` 去重。\n- **类型转换**：`astype()`、`pd.to_numeric(errors=\"coerce\")`、`pd.to_datetime()`。\n- **异常值处理**：描述统计、箱线图 IQR 法识别，可截断或替换。\n- 清洗后通常执行 `reset_index(drop=True)` 重置索引。"
+    },
+    {
+      "id": "chunk-34",
+      "doc": "09-pandas-数据清洗.md",
+      "doc_title": "Pandas 数据清洗",
+      "section": "代码示例",
+      "title": "Pandas 数据清洗 · 代码示例",
+      "text": "```python\nimport pandas as pd\n\ndf = pd.read_csv(\"sales.csv\")\n\n# 缺失值\nprint(df.isnull().sum())\ndf[\"amount\"] = df[\"amount\"].fillna(df[\"amount\"].median())\ndf = df.dropna(subset=[\"order_id\"])\n\n# 重复值\ndf = df.drop_duplicates()\n\n# 类型转换\ndf[\"amount\"] = pd.to_numeric(df[\"amount\"], errors=\"coerce\")\ndf[\"date\"] = pd.to_datetime(df[\"date\"])\n\n# 异常值：用 IQR 上限截断\nq1, q3 = df[\"amount\"].quantile([0.25, 0.75])\niqr = q3 - q1\ndf[\"amount\"] = df[\"amount\"].clip(upper=q3 + 1.5 * iqr)\n\ndf = df.reset_index(drop=True)\nprint(df.shape, df.isnull().sum().sum())\n```"
+    },
+    {
+      "id": "chunk-35",
+      "doc": "09-pandas-数据清洗.md",
+      "doc_title": "Pandas 数据清洗",
+      "section": "易错点",
+      "title": "Pandas 数据清洗 · 易错点",
+      "text": "- `fillna` 填充时没注意列的数据类型，整数列含缺失值会变成浮点。\n- 对含缺失值的列直接 `astype(int)` 会报 `TypeError`，需先填充或转换。\n- 删除行后忘记 `reset_index(drop=True)`，索引不连续影响后续合并与切片。\n- `errors=\"coerce\"` 会把非法值变成 `NaN`，需检查转换后缺失数量是否异常增加。\n- 只删除缺失行不看比例，可能丢失大量有效数据，应先统计缺失比例再决定策略。"
+    },
+    {
+      "id": "chunk-36",
+      "doc": "09-pandas-数据清洗.md",
+      "doc_title": "Pandas 数据清洗",
+      "section": "自测题",
+      "title": "Pandas 数据清洗 · 自测题",
+      "text": "1. 判断：`drop_duplicates()` 会删除重复的列。\n2. 某数值列含 5% 缺失值，一般优先用哪种方法处理比较合适？\n3. `\"abc\"` 用 `pd.to_numeric(..., errors=\"coerce\")` 转换后得到什么？\n\n> 答案：1 错（删除重复行）；2 中位数或均值填充（比例小也可删除）；3 `NaN`。"
+    },
+    {
+      "id": "chunk-37",
+      "doc": "10-pandas-分组与聚合.md",
+      "doc_title": "Pandas 分组与聚合",
+      "section": "概念",
+      "title": "Pandas 分组与聚合 · 概念",
+      "text": "- `groupby` 按一个或多个键把数据分组，再对每组应用聚合函数，是\"拆分-应用-合并\"的核心操作。\n- 常用聚合：`sum()`、`mean()`、`count()`、`max()`、`min()`、`median()`、`nunique()`。\n- `agg()` 可对不同列指定不同聚合函数，并可自定义函数。\n- `transform()` 返回与原表同长度的结果，常用于组内标准化或填充组内均值。\n- `sort_values()` 对结果排序；`reset_index()` 把分组键还原成普通列。"
+    },
+    {
+      "id": "chunk-38",
+      "doc": "10-pandas-分组与聚合.md",
+      "doc_title": "Pandas 分组与聚合",
+      "section": "代码示例",
+      "title": "Pandas 分组与聚合 · 代码示例",
+      "text": "```python\nimport pandas as pd\n\ndf = pd.read_csv(\"orders.csv\")\n\n# 单列分组聚合\ng = df.groupby(\"category\")[\"amount\"].sum().sort_values(ascending=False)\nprint(g)\n\n# 多列分组 + 多种聚合\nsummary = (df.groupby([\"category\", \"region\"])\n             .agg(total=(\"amount\", \"sum\"),\n                  avg=(\"amount\", \"mean\"),\n                  cnt=(\"amount\", \"count\"))\n             .reset_index())\nprint(summary.head())\n\n# 返回同长度结果：组内均值填充\ndf[\"category_mean\"] = df.groupby(\"category\")[\"amount\"].transform(\"mean\")\n\n# 保留分组键为普通列\ncnt = df.groupby(\"category\", as_index=False)[\"amount\"].count()\nprint(cnt)\n```"
+    },
+    {
+      "id": "chunk-39",
+      "doc": "10-pandas-分组与聚合.md",
+      "doc_title": "Pandas 分组与聚合",
+      "section": "易错点",
+      "title": "Pandas 分组与聚合 · 易错点",
+      "text": "- 分组后分组键变成索引，忘记 `reset_index()` 会导致列名缺失。\n- `agg` 中误用列名索引，应写 `新列名=(\"原列名\", \"聚合函数\")` 的命名聚合形式。\n- 对高基数键（如订单 id）大量 `apply` 自定义函数会明显变慢，优先用内置聚合。\n- 分组键中存在 `NaN` 时默认会被丢弃，需要时可先填充或用 `dropna=False`。\n- 聚合结果与原始数据行数不同时，直接赋值给原表列会报错，应改用 `transform`。"
+    },
+    {
+      "id": "chunk-40",
+      "doc": "10-pandas-分组与聚合.md",
+      "doc_title": "Pandas 分组与聚合",
+      "section": "自测题",
+      "title": "Pandas 分组与聚合 · 自测题",
+      "text": "1. 统计每个城市每个品类的销售额总和，应该怎样分组？\n2. 判断：`groupby().sum()` 的结果中，分组键默认会保留为普通列。\n3. `transform(\"mean\")` 返回的结果长度与原表相同吗？\n\n> 答案：1 按 `[\"城市\", \"品类\"]` 分组后对销售额 `sum()`；2 错（默认成为索引）；3 相同。"
+    },
+    {
+      "id": "chunk-41",
+      "doc": "11-pandas-合并与透视.md",
+      "doc_title": "Pandas 合并与透视",
+      "section": "概念",
+      "title": "Pandas 合并与透视 · 概念",
+      "text": "- `pd.concat()`：沿方向拼接多个表，`axis=0` 按行拼接，`axis=1` 按列拼接。\n- `pd.merge()`：按关联键连接两张表，类似 SQL join，`how` 支持 `inner`、`left`、`right`、`outer`。\n- `pivot_table()`：把长表转换为透视表，常用参数 `index`、`columns`、`values`、`aggfunc`。\n- `melt()`：把宽表变回长表，`id_vars` 保留标识列，`value_vars` 指定要融化的列。\n- 合并后用 `shape` 和缺失值检查结果是否符合预期。"
+    },
+    {
+      "id": "chunk-42",
+      "doc": "11-pandas-合并与透视.md",
+      "doc_title": "Pandas 合并与透视",
+      "section": "代码示例",
+      "title": "Pandas 合并与透视 · 代码示例",
+      "text": "```python\nimport pandas as pd\n\norders = pd.DataFrame({\"order_id\": [1, 2], \"customer_id\": [10, 11], \"amount\": [100, 200]})\ncustomers = pd.DataFrame({\"customer_id\": [10, 11, 12], \"city\": [\"北京\", \"上海\", \"广州\"]})\n\n# 左连接：以订单表为主\nm = orders.merge(customers, on=\"customer_id\", how=\"left\")\nprint(m)\n\n# 按行拼接\nother = pd.DataFrame({\"order_id\": [3], \"customer_id\": [13], \"amount\": [50]})\nall_orders = pd.concat([orders, other], ignore_index=True)\n\n# 透视表\ndf = pd.DataFrame({\n    \"region\": [\"北\", \"北\", \"南\", \"南\"],\n    \"month\": [\"1月\", \"2月\", \"1月\", \"2月\"],\n    \"amount\": [10, 20, 30, 40],\n})\npt = df.pivot_table(index=\"region\", columns=\"month\",\n                    values=\"amount\", aggfunc=\"sum\")\nprint(pt)\n\n# 宽表转长表\nlong = pt.reset_index().melt(id_vars=\"region\",\n                             var_name=\"month\", value_name=\"amount\")\n```"
+    },
+    {
+      "id": "chunk-43",
+      "doc": "11-pandas-合并与透视.md",
+      "doc_title": "Pandas 合并与透视",
+      "section": "易错点",
+      "title": "Pandas 合并与透视 · 易错点",
+      "text": "- 关联键类型不一致（如一个 `int` 一个 `str`）会导致合并结果大量缺失。\n- 右表键有重复时，合并后行数会膨胀，应先用 `drop_duplicates` 或检查键唯一性。\n- `pivot_table` 遇到同一索引+列组合有多条记录时要用 `aggfunc` 指定聚合方式。\n- `concat` 时列名不一致会自动取并集并填 `NaN`，需确认列对齐。\n- 忘记 `ignore_index=True`，拼接后索引重复影响后续 `loc` 取值。"
+    },
+    {
+      "id": "chunk-44",
+      "doc": "11-pandas-合并与透视.md",
+      "doc_title": "Pandas 合并与透视",
+      "section": "自测题",
+      "title": "Pandas 合并与透视 · 自测题",
+      "text": "1. 需要保留左表全部记录，`merge` 的 `how` 应取什么？\n2. 判断：`pd.concat` 只能按行拼接。\n3. 想按地区为行、月份为列汇总销售额，应该使用哪个函数？\n\n> 答案：1 `left`；2 错（`axis=1` 可按列拼接）；3 `pivot_table`（`index=地区, columns=月份, values=销售额, aggfunc=\"sum\"`）。"
+    },
+    {
+      "id": "chunk-45",
+      "doc": "12-matplotlib-基础绘图.md",
+      "doc_title": "Matplotlib 基础绘图",
+      "section": "概念",
+      "title": "Matplotlib 基础绘图 · 概念",
+      "text": "- 常用入口：`import matplotlib.pyplot as plt`，用 `plt.plot`、`plt.bar`、`plt.scatter`、`plt.hist` 绘图。\n- 常见图表用途：趋势看折线图，类别对比看柱状图，两个变量关系看散点图，分布看直方图或箱线图。\n- 图表要素：标题 `title`、坐标轴标签 `xlabel/ylabel`、图例 `legend`、网格 `grid`、保存 `savefig`。\n- 中文显示需设置字体：`plt.rcParams[\"font.sans-serif\"] = [\"SimHei\"]` 并关闭负号乱码。\n- 多子图可用 `plt.subplot(行, 列, 序号)` 或 `fig, axes = plt.subplots()`。"
+    },
+    {
+      "id": "chunk-46",
+      "doc": "12-matplotlib-基础绘图.md",
+      "doc_title": "Matplotlib 基础绘图",
+      "section": "代码示例",
+      "title": "Matplotlib 基础绘图 · 代码示例",
+      "text": "```python\nimport matplotlib.pyplot as plt\n\nplt.rcParams[\"font.sans-serif\"] = [\"SimHei\"]   # 显示中文\nplt.rcParams[\"axes.unicode_minus\"] = False     # 正常显示负号\n\nmonths = [\"1月\", \"2月\", \"3月\"]\nsales = [120, 150, 180]\n\nplt.figure(figsize=(6, 4))\nplt.plot(months, sales, marker=\"o\", label=\"销售额\")\nplt.title(\"一季度销售额趋势\")\nplt.xlabel(\"月份\")\nplt.ylabel(\"销售额（万元）\")\nplt.legend()\nplt.grid(True, alpha=0.3)\nplt.tight_layout()\nplt.savefig(\"sales_trend.png\", dpi=150)\nplt.show()\n\n# 柱状图对比类别\ncategories = [\"A\", \"B\", \"C\"]\nvalues = [30, 50, 20]\nplt.bar(categories, values, color=[\"#4C72B0\", \"#DD8452\", \"#55A868\"])\nplt.title(\"各类别销量对比\")\nplt.show()\n```"
+    },
+    {
+      "id": "chunk-47",
+      "doc": "12-matplotlib-基础绘图.md",
+      "doc_title": "Matplotlib 基础绘图",
+      "section": "易错点",
+      "title": "Matplotlib 基础绘图 · 易错点",
+      "text": "- 未设置中文字体，标题和标签出现方块乱码。\n- 调用 `plt.legend()` 前绘图语句没设置 `label`，图例空白。\n- 同一张图里多次 `plt.plot` 后重复调用 `plt.show()` 导致图表异常。\n- 忘记 `plt.tight_layout()`，子图标签重叠。\n- 图省事只用默认图，没有根据\"趋势/对比/关系/分布\"选对图表类型。"
+    },
+    {
+      "id": "chunk-48",
+      "doc": "12-matplotlib-基础绘图.md",
+      "doc_title": "Matplotlib 基础绘图",
+      "section": "自测题",
+      "title": "Matplotlib 基础绘图 · 自测题",
+      "text": "1. 要展示 12 个月的销售额变化趋势，适合用什么图？\n2. 判断：Matplotlib 默认就能正确显示中文标题。\n3. 想在折线图上显示\"销售额\"图例，需要做哪两步？\n\n> 答案：1 折线图 `plt.plot`；2 错（需设置中文字体）；3 绘图时设置 `label=\"销售额\"`，再调用 `plt.legend()`。"
+    },
+    {
+      "id": "chunk-49",
+      "doc": "13-数据分析流程与EDA.md",
+      "doc_title": "数据分析流程与 EDA",
+      "section": "概念",
+      "title": "数据分析流程与 EDA · 概念",
+      "text": "- 标准分析流程：**明确问题 → 获取数据 → 理解与清洗 → 探索性分析(EDA) → 建模/统计 → 可视化 → 结论与建议**。\n- EDA（探索性数据分析）的目标是快速了解数据结构、分布、缺失与异常，发现线索。\n- 常用手段：`info()` 与 `describe()` 概览、缺失/重复统计、单变量分布、类别频数 `value_counts()`、相关性 `corr()`、分组对比。\n- 先看分布再决定清洗策略，避免盲目删除或填充。\n- 相关不等于因果，结论要结合业务场景说明。"
+    },
+    {
+      "id": "chunk-50",
+      "doc": "13-数据分析流程与EDA.md",
+      "doc_title": "数据分析流程与 EDA",
+      "section": "代码示例",
+      "title": "数据分析流程与 EDA · 代码示例",
+      "text": "```python\nimport pandas as pd\n\ndf = pd.read_csv(\"sales.csv\")\n\n# 1. 数据概览\nprint(df.info())\nprint(df.describe())\nprint(df.head())\n\n# 2. 缺失与重复\nprint(df.isnull().mean().round(3))     # 每列缺失比例\nprint(\"重复行：\", df.duplicated().sum())\n\n# 3. 单变量分布与类别频数\nprint(df[\"amount\"].describe())\nprint(df[\"category\"].value_counts())\n\n# 4. 相关性\nprint(df[[\"price\", \"qty\", \"amount\"]].corr().round(2))\n\n# 5. 分组对比\nprint(df.groupby(\"category\")[\"amount\"].agg([\"mean\", \"sum\", \"count\"]))\n\n# 6. 异常值概览（分位数法）\nq1, q3 = df[\"amount\"].quantile([0.25, 0.75])\niqr = q3 - q1\noutliers = df[(df[\"amount\"] < q1 - 1.5 * iqr) | (df[\"amount\"] > q3 + 1.5 * iqr)]\nprint(\"异常值数量：\", len(outliers))\n```"
+    },
+    {
+      "id": "chunk-51",
+      "doc": "13-数据分析流程与EDA.md",
+      "doc_title": "数据分析流程与 EDA",
+      "section": "易错点",
+      "title": "数据分析流程与 EDA · 易错点",
+      "text": "- 不做数据概览就直接建模，忽略缺失、重复和字段类型错误。\n- 用均值代替整体认知，忽略数据强烈偏态时的中位数与分布。\n- 看到相关性就下因果结论，例如\"销量高是因为客单价高\"缺乏依据。\n- 缺失比例很小就删除、比例很大仍删除，未按实际情况权衡。\n- 清洗顺序混乱，未保留原始数据副本导致无法回溯。"
+    },
+    {
+      "id": "chunk-52",
+      "doc": "13-数据分析流程与EDA.md",
+      "doc_title": "数据分析流程与 EDA",
+      "section": "自测题",
+      "title": "数据分析流程与 EDA · 自测题",
+      "text": "1. EDA 阶段查看每列缺失比例应使用哪个表达式？\n2. 判断：两组数据相关系数为 0.9，说明其中一个是另一个的原因。\n3. 描述一套完整的数据分析流程。\n\n> 答案：1 `df.isnull().mean()`；2 错（相关不等于因果）；3 明确问题→获取数据→理解与清洗→EDA→建模/统计→可视化→结论与建议。"
+    },
+    {
+      "id": "chunk-53",
+      "doc": "14-数据分析报告写作.md",
+      "doc_title": "数据分析报告写作",
+      "section": "概念",
+      "title": "数据分析报告写作 · 概念",
+      "text": "- 报告结构推荐：**结论先行 → 关键发现 → 数据与方法 → 详细分析 → 建议与局限**。\n- 结论先行：开头直接给出 1–3 条核心结论，每条结论都有数据或图表支撑。\n- 图表规范：一图一结论、标题写明主题、坐标轴带单位、必要时标注数据来源。\n- 可复现性：记录数据来源、时间范围、清洗步骤与关键代码。\n- 建议要具体可执行，并说明分析局限（样本量、口径、时间范围等）。"
+    },
+    {
+      "id": "chunk-54",
+      "doc": "14-数据分析报告写作.md",
+      "doc_title": "数据分析报告写作",
+      "section": "代码示例",
+      "title": "数据分析报告写作 · 代码示例",
+      "text": "```markdown\n# 某季度销售分析报告\n\n## 核心结论\n1. 北区销售额同比增长 18%，是增长主要来源。（图 1）\n2. 客单价下降 5%，主要受促销活动影响。（图 2）\n3. B 类商品贡献了 60% 的销售额，建议加大备货。（图 3）\n\n## 数据与方法\n- 数据来源：销售系统，2026-01 至 2026-03，共 12,480 条记录\n- 清洗：剔除重复订单 35 条，缺失金额用中位数填充\n- 分析：描述统计 + 分组对比 + 趋势分析\n\n## 详细分析\n- 图 1 各区销售额趋势对比\n- 图 2 客单价与促销活动时间线\n- 图 3 商品类别贡献占比\n\n## 建议\n1. 北区继续保持促销节奏；\n2. 提升客单价：增加组合套餐；\n3. B 类商品提前备货，避免缺货。\n\n## 局限\n- 仅覆盖线上渠道；样本时间较短，结论需持续跟踪验证。\n```"
+    },
+    {
+      "id": "chunk-55",
+      "doc": "14-数据分析报告写作.md",
+      "doc_title": "数据分析报告写作",
+      "section": "易错点",
+      "title": "数据分析报告写作 · 易错点",
+      "text": "- 堆砌大量图表却没有提炼结论，读者抓不到重点。\n- 结论与数据口径不一致，例如混用含税价与不含税价。\n- 把描述性分析写成因果推断，缺少验证。\n- 忽略数据局限与异常情况，对结论过度自信。\n- 图表没有标题、单位或来源，无法独立理解。"
+    },
+    {
+      "id": "chunk-56",
+      "doc": "14-数据分析报告写作.md",
+      "doc_title": "数据分析报告写作",
+      "section": "自测题",
+      "title": "数据分析报告写作 · 自测题",
+      "text": "1. 数据分析报告开头的\"结论先行\"指的是什么？\n2. 判断：报告只需放图表，不需要写分析方法和数据来源。\n3. 写出一条\"分析局限\"的例子。\n\n> 答案：1 开头直接给出核心结论并用数据/图表支撑；2 错（需写明方法与来源保证可复现）；3 如\"仅覆盖线上渠道，样本时间范围较短\"。"
+    }
+  ]
+}
